@@ -1,1 +1,1 @@
-module.exports=(req,res,next)=>{const start=Date.now();res.on('finish',()=>console.log(`[${req.method}] ${req.path} [${res.statusCode}] [${Date.now()-start} ms]`));next()};
+module.exports=(req,res,next)=>{const start=Date.now(),path=req.originalUrl.split('?')[0];res.on('finish',()=>console.log(`[${req.method}] [${path}] [${res.statusCode}] [${Date.now()-start} ms]`));next()};
