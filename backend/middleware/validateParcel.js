@@ -1,0 +1,1 @@
+module.exports=(req,res,next)=>{const {destinationCity,weightKg,serviceType,originHubId}=req.body;if(!destinationCity?.trim()||typeof weightKg!=='number'||!['standard','express'].includes(serviceType)||!originHubId)return res.status(400).json({success:false,message:'destinationCity, numeric weightKg, serviceType and originHubId are required'});next()};
