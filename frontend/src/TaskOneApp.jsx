@@ -7,7 +7,7 @@ import BookParcelPage from './pages/BookParcelPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import MyParcelsPage from './pages/MyParcelsPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
-import './App.css';
+import './Marketplace.css';
 
 const AgentPanel = lazy(() => import('./pages/AgentPanel.jsx'));
 

@@ -26,29 +26,20 @@ export default function LoginPage() {
 
   return (
     <main className="login">
-      <section className="login-art">
-        <div className="orbit o1" /><div className="orbit o2" />
-        <span className="eyebrow">COURIER, REIMAGINED</span>
-        <h1>Every delivery<br />has a <i>destination.</i></h1>
-        <p>Book, follow and receive your parcels with confidence.</p>
-        <div className="route-line">✦ ━━━━━━━━━━━━━━━━ ◉<small>LOCAL HUB&nbsp; → &nbsp;YOUR DOOR</small></div>
-        <div className="art-foot">SWIFTPARCEL LOGISTICS <span>✳ &nbsp; Always in motion</span></div>
-      </section>
       <section className="login-form">
         <div className="form-inner">
-          <span className="eyebrow">WELCOME BACK</span>
-          <h2>Sign in to continue</h2>
-          <p className="muted">Your parcels are just a moment away.</p>
+          <h1>Sign in</h1>
+          <p className="muted">Access your SwiftParcel account and deliveries.</p>
           <form onSubmit={submit}>
             <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" required /></label>
             {error && <p className="error">{error}</p>}
-            <button className="primary wide" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <span>↗</span></button>
+            <button className="primary wide" disabled={busy}>{busy ? 'Signing in…' : 'Continue'}</button>
           </form>
-          <p className="form-note">New to SwiftParcel? <Link to="/register">Create an account</Link></p>
-          <div className="secure">◈ &nbsp; Your delivery data is secure and encrypted</div>
+          <p className="terms-note">By continuing, you agree to SwiftParcel’s terms of service and privacy notice.</p>
         </div>
       </section>
+      <section className="login-create"><span>New to SwiftParcel?</span><Link to="/register">Create your account</Link></section>
     </main>
   );
 }

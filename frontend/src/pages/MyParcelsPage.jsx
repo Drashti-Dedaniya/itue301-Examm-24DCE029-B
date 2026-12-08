@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import ParcelCard from '../components/ParcelCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -13,6 +13,8 @@ export default function MyParcelsPage() {
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState('All');
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const trackingQuery = (searchParams.get('tracking') || '').trim().toLowerCase();
 
   useEffect(() => {
     async function loadParcels() {
@@ -53,7 +55,11 @@ export default function MyParcelsPage() {
     }
   }
 
-  const visibleParcels = filter === 'All' ? parcels : parcels.filter((parcel) => parcel.status === filter);
+  const visibleParcels = parcels.filter((parcel) => {
+    const matchesStatus = filter === 'All' || parcel.status === filter;
+    const matchesTracking = !trackingQuery || parcel.trackingId?.toLowerCase().includes(trackingQuery);
+    return matchesStatus && matchesTracking;
+  });
 
   return (
     <main className="panel">
